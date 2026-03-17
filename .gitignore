@@ -1,0 +1,4 @@
+.env
+*.txt
+osint_report_graph.html
+session.json
