@@ -9,8 +9,6 @@ class Config:
     PASSWORD = os.getenv("OK_PASSWORD")
     BASE_URL = "https://ok.ru"
     
-    # Здесь мы будем хранить CSS-селекторы, чтобы легко их менять, 
-    # если Одноклассники обновят дизайн.
     SELECTORS = {
         "login_email": 'input[name="st.email"]',
         "login_password": 'input[name="st.password"]',

@@ -29,7 +29,7 @@ class OkBrowser:
         self.page = self.context.new_page()
 
         # === ОПТИМИЗАЦИЯ СКОРОСТИ ===
-        # Блокируем картинки, медиа и шрифты. Страницы будут грузиться в разы быстрее!
+        # Блокируем картинки, медиа и шрифты
         def intercept_route(route):
             if route.request.resource_type in["image", "media", "font"]:
                 route.abort()
@@ -48,7 +48,7 @@ class OkBrowser:
         self.page.goto(config.BASE_URL)
 
         # 2. ПРОВЕРЯЕМ: есть ли на странице поле для ввода логина?
-        # Если его нет, значит мы уже авторизованы!
+        # Если его нет, значит мы уже авторизованы
         if self.page.locator(config.SELECTORS["login_email"]).count() == 0:
             console.print("[bold green][+][/bold green] Авторизация не требуется (мы уже в системе через сессию)!")
             return # Выходим из функции, логиниться не надо
